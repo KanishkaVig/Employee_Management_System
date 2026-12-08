@@ -1,0 +1,11 @@
+const express = require('express')
+const router = express.Router()
+const {createEmp,getAllEmp,getEmpById,updateEmp,deleteEmp} = require('../controller/employeController')
+router.route('/emp')
+.get(getAllEmp)
+.post(createEmp)
+router.route('/emp/:id')
+.get(getEmpById)
+.put(updateEmp)
+.delete(deleteEmp)
+module.exports = router
